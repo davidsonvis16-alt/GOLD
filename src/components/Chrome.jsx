@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Search, User, Heart, ShoppingBag, Menu, X, Minus, Plus, MessageCircle, Check, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Search, User, Heart, ShoppingBag, Menu, X, Minus, Plus, MessageCircle, Check, MapPin, Phone, Mail, ShieldCheck } from "lucide-react";
 const Instagram = ({ size = 16 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" /></svg>;
 import { useStore } from "../store";
 import { perGram, naira, short, fromPrice } from "../pricing";
@@ -188,6 +188,7 @@ export function Footer() {
             {STORE.hours.map(([d, h]) => <p key={d}>{d}: {h}</p>)}
             <a href={STORE.instagram} target="_blank" rel="noreferrer" style={{ display: "flex", gap: 8, alignItems: "center" }}><Instagram size={16} />@abdul_baqee_gold</a>
             <a href={STORE.whatsappLink} target="_blank" rel="noreferrer" style={{ display: "flex", gap: 8, alignItems: "center" }}><Phone size={16} />WhatsApp us</a>
+            <a href={`mailto:${STORE.email}`} style={{ display: "flex", gap: 8, alignItems: "center" }}><Mail size={16} />{STORE.email}</a>
           </div>
         </div>
         <div className="base"><span>© 2026 {STORE.legal}.</span><span style={{ display: "flex", gap: 8, alignItems: "center" }}><ShieldCheck size={14} />Payments secured by Paystack · Card, transfer, USSD</span></div>

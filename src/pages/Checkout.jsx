@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Lock, CreditCard, Landmark, Wallet, Store, Check, X, Copy, ShieldCheck, Timer, RefreshCcw } from "lucide-react";
 import { useStore } from "../store";
-import { IMG } from "../data";
+import { IMG, STORE } from "../data";
 import { naira, DELIVERY } from "../pricing";
 import { livePayments, payWithPaystack } from "../payments";
 import { Modal } from "../components/Chrome";
@@ -229,6 +229,7 @@ function Success({ order }) {
               {it.cert ? <Link to={`/verify?no=${it.cert}`} className="num" style={{ fontSize: 12.5, textDecoration: "underline" }}>Cert {it.cert}</Link> : <span className="muted" style={{ fontSize: 12.5 }}>Warranty card</span>}
             </div>); })}
         </div>
+        <p className="muted" style={{ fontSize: 13.5 }}>Receipt sent to {order.email}. Questions about this order? Email <a href={`mailto:${STORE.email}?subject=Order ${order.id}`} style={{ textDecoration: "underline", color: "var(--ink)" }}>{STORE.email}</a> with your order number.</p>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}><Link to="/account" className="btn">Track order</Link><Link to="/shop" className="btn ghost">Keep shopping</Link></div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Scale, ShieldCheck, RefreshCcw, Truck, ArrowRight, MapPin, Clock, CalendarCheck, Wallet } from "lucide-react";
+import { Scale, ShieldCheck, RefreshCcw, Truck, ArrowRight, MapPin, Clock, CalendarCheck, Wallet, Mail } from "lucide-react";
 import { useStore } from "../store";
 import { CATEGORIES, products, IMG, STORE } from "../data";
 import { perGram, naira, priceOf, PURITY, WORK } from "../pricing";
@@ -30,7 +30,7 @@ export default function Home() {
           </Reveal>
         </div>
         <div className="hero-media">
-          <img src={IMG("man-suit")} alt="Client wearing a gold chain and gold watch" />
+          <img src={IMG("rope-5")} alt="18k rope chain resting on its box" style={{ objectPosition: "center 35%" }} />
           <Link to="/p/c1" className="hero-tag">
             <img src={IMG("cuban-8", 1)} alt="" />
             <div style={{ display: "grid", gap: 3 }}>
@@ -124,6 +124,7 @@ export default function Home() {
           <Reveal delay={.12} style={{ display: "grid", gap: 14 }}>
             <p style={{ display: "flex", gap: 12 }}><MapPin size={18} color="var(--gold)" style={{ flex: "none", marginTop: 3 }} />{STORE.address}</p>
             <p style={{ display: "flex", gap: 12 }}><Clock size={18} color="var(--gold)" style={{ flex: "none", marginTop: 3 }} />{STORE.hours.map((h) => h.join(" ")).join(" · ")}</p>
+            <p style={{ display: "flex", gap: 12 }}><Mail size={18} color="var(--gold)" style={{ flex: "none", marginTop: 3 }} /><a href={`mailto:${STORE.email}`} style={{ textDecoration: "underline" }}>{STORE.email}</a></p>
           </Reveal>
           <Reveal delay={.18}><iframe title="Map" src="https://maps.google.com/maps?q=Tejuosho%20Shopping%20Complex%20Ojuelegba%20Road%20Surulere%20Lagos&z=15&output=embed" style={{ width: "100%", height: 220, border: "1px solid var(--line)", filter: "grayscale(.6)" }} loading="lazy" /></Reveal>
           <Reveal delay={.24} style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>

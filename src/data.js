@@ -146,6 +146,7 @@ export const STORE = {
   address: "Shop KC-1019, Main Tejuosho Shopping Complex, Ojuelegba Road, Surulere, Lagos 100100",
   hours: [["Mon – Sat", "9:00am – 7:00pm"], ["Sunday", "1:00pm – 6:00pm"]],
   instagram: "https://instagram.com/abdul_baqee_gold",
+  email: "info@abdulbaqeegold.com.ng",
   whatsappLink: "https://wa.link/v3tyj8",
   whatsappNumber: "", // put the number as 234XXXXXXXXXX to pre-fill order messages
 };

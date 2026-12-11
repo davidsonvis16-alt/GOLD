@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ShieldCheck, ShieldAlert, Search } from "lucide-react";
 import { useStore } from "../store";
-import { CERTS, IMG } from "../data";
+import { CERTS, IMG, STORE } from "../data";
 import { Seal, Wordmark } from "../components/Logo";
 
 export function findCert(no, orders, byId) {
@@ -59,7 +59,7 @@ export default function Verify() {
             <motion.div key="none" className="panel" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} style={{ display: "grid", gap: 14, padding: 36 }}>
               <ShieldAlert size={28} color="var(--red)" strokeWidth={1.4} />
               <h2 className="h3">We can't find that number</h2>
-              <p className="muted">Check for typos. Our numbers look like ABG-26-01482. If someone sold you this piece as ours, do not pay until we have seen it. Bring it in and we test it free.</p>
+              <p className="muted">Check for typos. Our numbers look like ABG-26-01482. If someone sold you this piece as ours, do not pay until we have seen it. Bring it in and we test it free, or email a photo of the certificate to <a href={`mailto:${STORE.email}`} style={{ textDecoration: "underline", color: "var(--ink)" }}>{STORE.email}</a>.</p>
             </motion.div>
           )}
           {!res && (

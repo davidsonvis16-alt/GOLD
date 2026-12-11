@@ -294,3 +294,5 @@ textarea.input { height: auto; padding: 14px 16px; min-height: 96px; resize: ver
   .header .brand .wm svg { height: 26px; width: auto; }
 }
 @media (max-width: 380px) { .header .brand .wm { display: none; } }
+/* Italic gold accent only on page openers; section headings stay plain */
+.h2 em, .h3 em { font-style: normal; color: inherit; }
