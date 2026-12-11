@@ -75,7 +75,7 @@ export default function Checkout() {
         <div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 26 }}>
             <h1 className="h2">Checkout</h1>
-            <span className="num" style={{ display: "inline-flex", gap: 8, alignItems: "center", fontSize: 13, background: "var(--green-soft)", padding: "10px 14px", color: "var(--green)" }}><Timer size={16} />Today's price locked for {mm}:{ss}</span>
+            <span className="num muted" style={{ display: "inline-flex", gap: 8, alignItems: "center", fontSize: 13 }}><Timer size={16} />Today's price locked for {mm}:{ss}</span>
           </div>
 
           <div className="co-step">
@@ -130,14 +130,14 @@ export default function Checkout() {
           {lines.map((l, i) => (
             <div key={i} style={{ display: "grid", gridTemplateColumns: "60px 1fr auto", gap: 12, alignItems: "center" }}>
               <img src={IMG(l.p.img[0], 1)} alt="" style={{ width: 60, height: 72, objectFit: "cover" }} />
-              <div><div style={{ font: "500 17px/1.15 var(--serif)" }}>{l.p.name}</div><div className="muted" style={{ fontSize: 12 }}>{[l.p.options?.[l.opt]?.label, l.size && `Size ${l.size}`, `× ${l.qty}`].filter(Boolean).join(" · ")}</div></div>
+              <div><div style={{ font: "500 17px/1.15 var(--serif)" }}>{l.p.name}</div><div className="muted" style={{ fontSize: 12 }}>{[l.p.options?.[l.opt]?.label, l.size && `Size ${l.size}`, `× ${l.qty}`].filter(Boolean).join(", ")}</div></div>
               <b className="num" style={{ fontSize: 13.5 }}>{naira(l.sum)}</b>
             </div>
           ))}
           <div style={{ borderTop: "1px solid var(--line)", paddingTop: 14, display: "grid", gap: 9 }} className="num">
             <div className="sumrow"><span>Subtotal</span><span>{naira(subtotal)}</span></div>
             <div className="sumrow"><span>Delivery</span><span>{fee ? naira(fee) : "Free"}</span></div>
-            {swap && <div className="sumrow" style={{ color: "var(--green)" }}><span style={{ display: "flex", gap: 6, alignItems: "center" }}><RefreshCcw size={14} />Swap credit · {swap.grams}g {swap.karat}k <button onClick={() => setSwap(null)} aria-label="Remove credit"><X size={13} /></button></span><span>−{naira(credit)}</span></div>}
+            {swap && <div className="sumrow" style={{ color: "var(--green)" }}><span style={{ display: "flex", gap: 6, alignItems: "center" }}><RefreshCcw size={14} />Swap credit, {swap.grams}g {swap.karat}k <button onClick={() => setSwap(null)} aria-label="Remove credit"><X size={13} /></button></span><span>−{naira(credit)}</span></div>}
             <div className="sumrow total"><span>Total</span><span>{naira(total)}</span></div>
             {pay === "layaway" && <div className="sumrow" style={{ fontWeight: 700 }}><span>Due today</span><span>{naira(dueNow)}</span></div>}
           </div>
@@ -197,11 +197,10 @@ function PaySheet({ open, onClose, amount, method, email, onPaid }) {
               <button className="btn green" disabled={otp.length < 4} onClick={() => wait("ok")}>Authorise</button>
             </>}
             {step === "busy" && <div style={{ display: "grid", justifyItems: "center", gap: 16, padding: "50px 0" }}>
-              <motion.span animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1, ease: "linear" }} style={{ width: 34, height: 34, border: "2px solid var(--line)", borderTopColor: "var(--green)", borderRadius: "50%" }} />
-              <span className="muted">{transfer ? "Waiting for your transfer…" : "Processing…"}</span>
+                            <span className="muted">{transfer ? "Waiting for your transfer…" : "Processing…"}</span>
             </div>}
             {step === "ok" && <div style={{ display: "grid", justifyItems: "center", gap: 14, padding: "30px 0", textAlign: "center" }}>
-              <span style={{ width: 56, height: 56, borderRadius: "50%", background: "var(--green)", color: "#fff", display: "grid", placeItems: "center" }}><Check size={26} /></span>
+              <span style={{ width: 56, height: 56, border: "1px solid var(--ink)", color: "var(--ink)", display: "grid", placeItems: "center" }}><Check size={26} /></span>
               <b style={{ font: "500 26px var(--serif)" }}>Payment received</b>
               <button className="btn block" onClick={onPaid}>Continue</button>
             </div>}
@@ -218,7 +217,7 @@ function Success({ order }) {
   return (
     <section className="section">
       <div className="wrap" style={{ maxWidth: 760, display: "grid", gap: 26 }}>
-        <span style={{ width: 60, height: 60, borderRadius: "50%", background: "var(--green)", color: "#fff", display: "grid", placeItems: "center" }}><Check size={28} /></span>
+        <span style={{ width: 60, height: 60, border: "1px solid var(--ink)", color: "var(--ink)", display: "grid", placeItems: "center" }}><Check size={28} /></span>
         <h1 className="h2">Thank you, {order.name.split(" ")[0]}. <em>It's yours.</em></h1>
         <p className="lead">Order <b>{order.id}</b>. {order.pay === "Pay at showroom" ? "Your pieces are reserved for 48 hours at Tejuosho." : order.pay === "Pay small small" ? "Your piece is weighed, tagged with your name and going into the vault." : order.delivery === "pickup" ? "We'll message you on WhatsApp when it's ready to collect." : "We'll weigh, seal and send it. You'll get the rider's name and number on WhatsApp."}</p>
         <div className="panel" style={{ display: "grid", gap: 14 }}>

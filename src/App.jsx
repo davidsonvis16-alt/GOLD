@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
 import { Header, Footer, CartDrawer, Toast, WaFloat } from "./components/Chrome";
 import Home from "./pages/Home";
 import Shop from "./pages/Shop";
@@ -16,9 +15,8 @@ export default function App() {
   return (
     <>
       <Header />
-      <AnimatePresence mode="wait">
-        <motion.main key={loc.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .25 }}>
-          <Routes location={loc}>
+      <main>
+        <Routes location={loc}>
             <Route path="/" element={<Home />} />
             <Route path="/shop" element={<Shop />} />
             <Route path="/shop/:cat" element={<Shop />} />
@@ -28,9 +26,8 @@ export default function App() {
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/account" element={<Account />} />
             <Route path="*" element={<Home />} />
-          </Routes>
-        </motion.main>
-      </AnimatePresence>
+        </Routes>
+      </main>
       <Footer />
       <CartDrawer />
       <Toast />

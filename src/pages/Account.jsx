@@ -88,7 +88,7 @@ function Orders({ all }) {
       {list.map((o) => (
         <div key={o.id} className="panel" style={{ display: "grid", gap: 16 }}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-            <div><b>{o.id}</b> <span className="muted" style={{ fontSize: 13 }}>· {new Date(o.date).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })} · {o.pay}{all && o.name ? ` · ${o.name}, ${o.phone}` : ""}</span></div>
+            <div><b>{o.id}</b> <span className="muted" style={{ fontSize: 13 }}>{new Date(o.date).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })}, {o.pay}{all && o.name ? `, ${o.name}, ${o.phone}` : ""}</span></div>
             <b className="num">{naira(o.total)}</b>
           </div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>{o.items.map((it, i) => <Link key={i} to={`/p/${it.id}`} title={byId[it.id].name}><img src={IMG(byId[it.id].img[0], 1)} alt={byId[it.id].name} style={{ width: 64, height: 76, objectFit: "cover" }} /></Link>)}</div>
@@ -119,7 +119,7 @@ function Layaway() {
           <div style={{ display: "grid", gap: 10 }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}><b style={{ font: "500 20px var(--serif)" }}>{l.items}</b><span className="muted" style={{ fontSize: 13 }}>{l.order}</span></div>
             <div className="bar"><i style={{ width: pct + "%" }} /></div>
-            <div className="num" style={{ display: "flex", justifyContent: "space-between", fontSize: 13 }}><span>{naira(l.paid)} paid · {pct}%</span><span>{done ? "Fully paid" : `${naira(l.total - l.paid)} left`}</span></div>
+            <div className="num" style={{ display: "flex", justifyContent: "space-between", fontSize: 13 }}><span>{naira(l.paid)} paid, {pct}%</span><span>{done ? "Fully paid" : `${naira(l.total - l.paid)} left`}</span></div>
             {!done && <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}><button className="btn sm green" onClick={() => pay(i)}>Pay {naira(Math.min(l.total - l.paid, l.total * .3))}</button><span className="muted" style={{ fontSize: 12.5 }}>Next due {new Date(l.due[l.paid >= l.total * .7 ? 1 : 0]).toLocaleDateString("en-NG", { day: "numeric", month: "short" })}</span></div>}
             {done && <span style={{ color: "var(--green)", display: "flex", gap: 6, alignItems: "center", fontSize: 13, fontWeight: 600 }}><Check size={15} />Ready for delivery or collection</span>}
           </div>
@@ -137,7 +137,7 @@ function Certs() {
       {certs.map((c) => { const p = byId[c.id]; return (
         <Link key={c.cert} to={`/verify?no=${c.cert}`} className="cert" style={{ padding: 24, display: "grid", gap: 8 }}>
           <span className="eyebrow">{c.cert}</span><b style={{ font: "500 21px var(--serif)" }}>{p.name}</b>
-          <span className="muted num" style={{ fontSize: 13 }}>{p.karat}k · {p.options[c.opt].weight}g · {new Date(c.date).toLocaleDateString("en-GB")}</span>
+          <span className="muted num" style={{ fontSize: 13 }}>{p.karat}k, {p.options[c.opt].weight}g, {new Date(c.date).toLocaleDateString("en-GB")}</span>
         </Link>); })}
     </div>
   );

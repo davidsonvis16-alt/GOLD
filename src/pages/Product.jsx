@@ -47,11 +47,11 @@ export default function Product() {
 
           <div className="buy">
             <div style={{ display: "grid", gap: 12 }}>
-              <span className="eyebrow">{p.usd ? `${p.brand} · ${p.condition}` : `${p.karat}k ${p.tone ? p.tone.toLowerCase() : "yellow"} gold`}</span>
+              <span className="eyebrow">{p.usd ? `${p.brand}, ${p.condition.toLowerCase()}` : `${p.karat}k ${p.tone ? p.tone.toLowerCase() : "yellow"} gold`}</span>
               <h1 className="h2">{p.name}</h1>
               <div style={{ display: "flex", alignItems: "baseline", gap: 14, flexWrap: "wrap" }}>
                 <span className="price num">{naira(pr.total)}</span>
-                <span className="muted" style={{ fontSize: 12.5 }}>at today's rate · {fmtDate(rates.updated)}</span>
+                <span className="muted" style={{ fontSize: 12.5 }}>at today's rate, {fmtDate(rates.updated)}</span>
               </div>
               <details className="breakdown">
                 <summary>How this price is made <ChevronDown size={16} /></summary>
@@ -65,7 +65,7 @@ export default function Product() {
 
             {p.options && p.options.length > 0 && (
               <div className="field">
-                <label>{p.cat === "chains" ? "Size & length" : "Option"} · <span className="muted" style={{ textTransform: "none", letterSpacing: 0 }}>{o.weight}g</span></label>
+                <label>{p.cat === "chains" ? "Size & length" : "Option"}, <span className="muted" style={{ textTransform: "none", letterSpacing: 0 }}>{o.weight}g</span></label>
                 <div className="chips">{p.options.map((x, i) => <button key={x.label} className={"chip" + (i === opt ? " on" : "")} onClick={() => setOpt(i)}>{x.label}</button>)}</div>
               </div>
             )}
@@ -77,7 +77,7 @@ export default function Product() {
                 <label style={{ display: "flex", justifyContent: "space-between" }}>Ring size <button className="link" style={{ fontSize: 10.5 }} onClick={() => setGuide(true)}><Ruler size={13} />Size guide</button></label>
                 <select className="select" value={size || ""} onChange={(e) => { setSize(e.target.value); setSizeErr(false); }}>
                   <option value="" disabled>Choose a size</option>
-                  {SIZES.map((s) => <option key={s} value={s}>{s} · {MM[s]}mm inside</option>)}
+                  {SIZES.map((s) => <option key={s} value={s}>{s}, {MM[s]}mm inside</option>)}
                   <option value="Fitting">Not sure, fit me in store</option>
                 </select>
                 {sizeErr && <span className="err">Please choose a size, or pick "fit me in store".</span>}
@@ -90,7 +90,7 @@ export default function Product() {
                 <button className="btn ghost" style={{ width: 52, padding: 0 }} onClick={() => toggleWish(p.id)} aria-label="Save"><Heart size={18} fill={wish.includes(p.id) ? "currentColor" : "none"} /></button>
               </div>
               <a className="btn ghost" href={waLink(`Hello Abdulbaqee Gold, I'm interested in the ${p.name}${o ? ` (${o.label}, ${p.karat}k)` : ""} at ${naira(pr.total)}. Is it available?`)} target="_blank" rel="noreferrer"><MessageCircle size={16} />Ask on WhatsApp</a>
-              <p style={{ display: "flex", gap: 10, alignItems: "center", fontSize: 13, background: "var(--green-soft)", padding: "12px 14px" }}><Wallet size={16} color="var(--green)" />Or pay small small: <b className="num">{naira(pr.total * .4)}</b> today, then 2 × <b className="num">{naira(pr.total * .3)}</b></p>
+              <p style={{ display: "flex", gap: 10, alignItems: "center", fontSize: 13, background: "var(--paper-2)", padding: "12px 14px" }}><Wallet size={16} strokeWidth={1.25} />Or pay small small: <b className="num">{naira(pr.total * .4)}</b> today, then 2 × <b className="num">{naira(pr.total * .3)}</b></p>
             </div>
 
             <div className="facts">
@@ -98,7 +98,7 @@ export default function Product() {
                 <div><span>Case</span>{p.case}</div><div><span>Movement</span>{p.movement}</div>
                 <div><span>Year</span>{p.year}</div><div><span>Comes with</span>{p.papers}</div>
               </> : <>
-                <div><span>Purity</span>{p.karat}k · stamped</div><div><span>Weight</span>{o.weight}g</div>
+                <div><span>Purity</span>{p.karat}k, stamped</div><div><span>Weight</span>{o.weight}g</div>
                 <div><span>Rate</span>{naira(perGram(rates, p.karat))}/g</div><div><span>We buy back at</span>{naira(o.weight * perGram(rates, p.karat) * rates.buyback)}</div>
               </>}
             </div>
@@ -128,7 +128,7 @@ export default function Product() {
                 <li>Match it below. Between two sizes, go up one.</li>
               </ol>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 6, fontSize: 13 }} className="num">
-                {SIZES.map((s) => <button key={s} onClick={() => { setSize(s); setSizeErr(false); setGuide(false); }} className="chip" style={{ height: 44 }}><b>{s}</b> · {MM[s]}</button>)}
+                {SIZES.map((s) => <button key={s} onClick={() => { setSize(s); setSizeErr(false); setGuide(false); }} className="chip" style={{ height: 44 }}><b>{s}</b> {MM[s]}mm</button>)}
               </div>
               <p className="muted" style={{ fontSize: 12.5, marginTop: 14 }}>Still unsure? Every ring is resized free within 30 days.</p>
       </Modal>

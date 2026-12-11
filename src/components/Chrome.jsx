@@ -8,51 +8,63 @@ import { perGram, naira, short, fromPrice } from "../pricing";
 import { products, IMG, STORE } from "../data";
 import { Seal, Wordmark } from "./Logo";
 
-const NAV = [["/shop", "Jewellery"], ["/shop/watches", "Watches"], ["/sell", "Sell & Swap"], ["/verify", "Verify"]];
 export const fmtDate = (iso) => new Date(iso).toLocaleString("en-NG", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 
 export function RateBar() {
   const { rates } = useStore();
   return (
     <div className="ratebar">
-      <div className="wrap">
-        <div className="rates num">
-          <span className="live"><i />Today's gold</span>
-          {[24, 21, 18].map((k) => <span key={k}>{k}k<b>{naira(perGram(rates, k))}/g</b></span>)}
-        </div>
-        <span className="side">Updated {fmtDate(rates.updated)} · $1 = ₦{rates.fx.toLocaleString()}</span>
-      </div>
+      <Link to="/#rate" className="num">
+        Today's gold rate&ensp; {[24, 21, 18].map((k) => <span key={k}>{k}k <b>{naira(perGram(rates, k))}</b>/g</span>)}
+      </Link>
     </div>
   );
 }
 
+const NAV = [["/shop", "Jewellery"], ["/shop/chains", "Chains"], ["/shop/watches", "Watches"], ["/shop/bullion", "Gold Bars"], ["/sell", "Sell & Swap"], ["/verify", "Verify"]];
+
 export function Header() {
-  const { lines, setCartOpen, wish, user } = useStore();
+  const { lines, setCartOpen, wish } = useStore();
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(false);
   const loc = useLocation();
   useEffect(() => { setMenu(false); setSearch(false); }, [loc.pathname]);
   const count = lines.reduce((s, l) => s + l.qty, 0);
+  // Tiffany-style: slim bar once you scroll down, menu row comes back when you scroll up
+  const [compact, setCompact] = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      setCompact(y > 120);
+      if (Math.abs(y - last) > 6) { setNavHidden(y > 120 && y > last); last = y; }
+    };
+    on(); window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   return (
     <>
       <RateBar />
-      <header className="header">
-        <div className="wrap">
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <button className="icon-btn burger" onClick={() => setMenu(true)} aria-label="Menu"><Menu size={22} strokeWidth={1.5} /></button>
-            <nav>{NAV.map(([to, l]) => <NavLink key={to} to={to} end={to === "/shop"}>{l}</NavLink>)}</nav>
+      <header className={"header" + (compact ? " compact" : "") + (navHidden ? " nav-hidden" : "")}>
+        <div className="wrap top">
+          <div className="left">
+            <button className="icon-btn burger" onClick={() => setMenu(true)} aria-label="Menu"><Menu size={22} strokeWidth={1.25} /></button>
+            <a className="util" href={waLink("Hello, I'd like to book a viewing at the Tejuosho showroom.")} target="_blank" rel="noreferrer">Book a viewing</a>
+            <a className="util" href={`mailto:${STORE.email}`}>Contact us</a>
           </div>
           <Link to="/" className="brand" aria-label="Abdulbaqee Gold home">
-            <span className="seal"><Seal size={54} id="hdr" /></span>
-            <span className="wm"><Wordmark height={38} /></span>
+            <span className="seal"><Seal size={46} id="hdr" /></span>
+            <span className="wm"><Wordmark height={34} /></span>
           </Link>
           <div className="tools">
-            <button className="icon-btn" onClick={() => setSearch(true)} aria-label="Search"><Search size={20} strokeWidth={1.5} /></button>
-            <Link className="icon-btn hide-sm" to="/account" aria-label="Account"><User size={20} strokeWidth={1.5} />{user && <span className="dot" style={{ minWidth: 8, height: 8, top: 9, right: 9, padding: 0 }} />}</Link>
-            <Link className="icon-btn hide-sm" to="/account?tab=wishlist" aria-label="Wishlist"><Heart size={20} strokeWidth={1.5} />{wish.length > 0 && <span className="dot">{wish.length}</span>}</Link>
-            <button className="icon-btn" onClick={() => setCartOpen(true)} aria-label="Bag"><ShoppingBag size={20} strokeWidth={1.5} />{count > 0 && <span className="dot">{count}</span>}</button>
+            <button className="icon-btn" onClick={() => setSearch(true)} aria-label="Search"><Search size={19} strokeWidth={1.25} /></button>
+            <Link className="icon-btn hide-sm" to="/account" aria-label="Account"><User size={19} strokeWidth={1.25} /></Link>
+            <Link className="icon-btn hide-sm" to="/account?tab=wishlist" aria-label="Wishlist"><Heart size={19} strokeWidth={1.25} />{wish.length > 0 && <span className="count">{wish.length}</span>}</Link>
+            <button className="icon-btn" onClick={() => setCartOpen(true)} aria-label="Bag"><ShoppingBag size={19} strokeWidth={1.25} />{count > 0 && <span className="count">{count}</span>}</button>
           </div>
         </div>
+        <nav className="mainnav">{NAV.map(([to, l]) => <NavLink key={to} to={to} end>{l}</NavLink>)}</nav>
       </header>
       <AnimatePresence>
         {menu && (
@@ -122,7 +134,7 @@ export function CartDrawer() {
                   <img src={IMG(l.p.img[0], 1)} alt={l.p.name} />
                   <div style={{ display: "grid", gap: 6 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}><span className="t">{l.p.name}</span><button onClick={() => setQty(i, 0)} aria-label="Remove" className="muted"><X size={16} /></button></div>
-                    <span className="muted" style={{ fontSize: 12.5 }}>{[l.p.karat && `${l.p.karat}k`, l.p.options?.[l.opt]?.label, l.size && `Size ${l.size}`, l.p.condition].filter(Boolean).join(" · ")}</span>
+                    <span className="muted" style={{ fontSize: 12.5 }}>{[l.p.karat && `${l.p.karat}k`, l.p.options?.[l.opt]?.label, l.size && `Size ${l.size}`, l.p.condition].filter(Boolean).join(", ")}</span>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 4 }}>
                       <div className="qty"><button onClick={() => setQty(i, l.qty - 1)} aria-label="Less"><Minus size={13} /></button><span>{l.qty}</span><button onClick={() => setQty(i, l.qty + 1)} aria-label="More"><Plus size={13} /></button></div>
                       <b className="num">{naira(l.sum)}</b>
@@ -153,22 +165,21 @@ export function ProductCard({ p, i = 0 }) {
   const on = wish.includes(p.id);
   const from = fromPrice(p, rates);
   return (
-    <motion.div className="card" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: .6, delay: (i % 4) * .06 }}>
+    <div className="card">
       <div className="ph">
         <Link to={`/p/${p.id}`} aria-label={p.name}>
           <img className="main" src={IMG(p.img[0], 1)} alt={p.name} loading="lazy" />
           {p.img[1] && <img className="alt" src={IMG(p.img[1], 1)} alt="" loading="lazy" />}
         </Link>
         {p.badge && <span className="badge">{p.badge}</span>}
-        <button className={"icon-btn heart" + (on ? " on" : "")} onClick={() => toggleWish(p.id)} aria-label="Save"><Heart size={18} strokeWidth={1.5} fill={on ? "currentColor" : "none"} /></button>
-        {!p.sized && <button className="btn sm quick" onClick={() => add(p.id, 0)}>Add to bag</button>}
+        <button className={"icon-btn heart" + (on ? " on" : "")} onClick={() => toggleWish(p.id)} aria-label="Save"><Heart size={17} strokeWidth={1.25} fill={on ? "currentColor" : "none"} /></button>
       </div>
       <Link to={`/p/${p.id}`} style={{ display: "grid", gap: 4 }}>
         <span className="t">{p.name}</span>
-        <span className="s">{p.usd ? `${p.brand} · ${p.condition}` : `${p.karat}k ${p.tone ? p.tone.toLowerCase() : "yellow"} gold · from ${p.options[0].weight}g`}</span>
+        <span className="s">{p.usd ? `${p.brand}, ${p.condition.toLowerCase()}` : `${p.karat}k ${p.tone ? p.tone.toLowerCase() : "yellow"} gold, from ${p.options[0].weight}g`}</span>
         <span className="p num">{p.options && p.options.length > 1 && <small>From </small>}{naira(from)}</span>
       </Link>
-    </motion.div>
+    </div>
   );
 }
 
@@ -178,7 +189,7 @@ export function Footer() {
       <div className="wrap">
         <div className="cols">
           <div style={{ display: "grid", gap: 20, alignContent: "start" }}>
-            <div style={{ display: "grid", justifyItems: "start", gap: 18, color: "var(--gold-2)" }}><Seal size={112} id="ft" /><Wordmark height={46} /></div>
+            <div style={{ display: "grid", justifyItems: "start", gap: 18, color: "var(--green)" }}><Seal size={96} id="ft" /><Wordmark height={40} /></div>
             <p style={{ maxWidth: 340, lineHeight: 1.7 }}>We sell, we buy, we swap. Solid gold and Swiss watches from Tejuosho, priced by the gram and backed by a certificate you can check online.</p>
           </div>
           <div><h4>Shop</h4><Link to="/shop/chains">Chains</Link><Link to="/shop/bracelets">Bracelets & Bangles</Link><Link to="/shop/rings">Rings</Link><Link to="/shop/watches">Watches</Link><Link to="/shop/bullion">Gold Bars</Link></div>
@@ -191,7 +202,7 @@ export function Footer() {
             <a href={`mailto:${STORE.email}`} style={{ display: "flex", gap: 8, alignItems: "center" }}><Mail size={16} />{STORE.email}</a>
           </div>
         </div>
-        <div className="base"><span>© 2026 {STORE.legal}.</span><span style={{ display: "flex", gap: 8, alignItems: "center" }}><ShieldCheck size={14} />Payments secured by Paystack · Card, transfer, USSD</span></div>
+        <div className="base"><span>© 2026 {STORE.legal}.</span><span style={{ display: "flex", gap: 8, alignItems: "center" }}><ShieldCheck size={14} />Card, transfer and USSD payments secured by Paystack</span></div>
       </div>
     </footer>
   );
@@ -202,13 +213,10 @@ export function Toast() {
   return <AnimatePresence>{toast && <motion.div key={toast.t} className="toast" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }}><Check size={16} />{toast.msg}</motion.div>}</AnimatePresence>;
 }
 
-export function WaFloat() {
-  return <a className="wa-float" href={STORE.whatsappLink} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><MessageCircle size={24} strokeWidth={1.6} /></a>;
-}
+export function WaFloat() { return null; }
 
-export const Reveal = ({ children, delay = 0, ...r }) => (
-  <motion.div initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: .8, delay, ease: [.2, .7, .2, 1] }} {...r}>{children}</motion.div>
-);
+// eslint-disable-next-line no-unused-vars
+export const Reveal = ({ children, delay, ...r }) => <div {...r}>{children}</div>;
 
 export function Modal({ open, onClose, children, width = 460, pad = 30 }) {
   return (

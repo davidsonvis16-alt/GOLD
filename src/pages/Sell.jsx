@@ -35,7 +35,7 @@ export default function Sell() {
     <>
       <section className="split" style={{ minHeight: 560, borderBottom: "1px solid var(--line)" }}>
         <div className="copy">
-          <Reveal><span className="eyebrow">We buy · We swap</span></Reveal>
+          <Reveal><span className="eyebrow">We buy and we swap</span></Reveal>
           <Reveal delay={.06}><h1 className="h1" style={{ fontSize: "clamp(44px, 6vw, 88px)" }}>Your old gold,<br /><em>priced honestly.</em></h1></Reveal>
           <Reveal delay={.12}><p className="lead">No haggling at the counter. Enter the weight and karat, see what we pay, and book a time. We test it with you watching and pay by transfer before you leave.</p></Reveal>
         </div>
@@ -60,8 +60,8 @@ export default function Sell() {
               <span className="muted" style={{ fontSize: 13 }}>{grams || 0}g × {naira(perGram(rates, karat))} {karat}k rate, {cond.toLowerCase()}</span>
             </div>
             <div style={{ display: "grid", gap: 6, padding: "18px 0", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
-              <span className="eyebrow" style={{ color: "var(--green)" }}>Or as swap credit</span>
-              <span className="num" style={{ font: "500 36px/1 var(--serif)", color: "var(--green)" }}>{naira(q.swap)}</span>
+              <span className="eyebrow">Or as swap credit</span>
+              <span className="num" style={{ font: "500 36px/1 var(--serif)", }}>{naira(q.swap)}</span>
               <span className="muted" style={{ fontSize: 13 }}>{naira(q.swap - q.cash)} more when you put it towards a new piece.</span>
             </div>
             <div style={{ display: "grid", gap: 10 }}>
@@ -75,14 +75,14 @@ export default function Sell() {
 
       <section className="section green-sec" id="swap">
         <div className="wrap" style={{ display: "grid", gap: 50 }}>
-          <div className="sec-head" style={{ marginBottom: 0 }}><div><span className="eyebrow light">How it works</span><h2 className="h2">Three steps, <em>one visit.</em></h2></div></div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 1, background: "rgba(255,255,255,.14)" }}>
+          <div className="sec-head" style={{ marginBottom: 0 }}><div><span className="eyebrow">How it works</span><h2 className="h2">Three steps, <em>one visit.</em></h2></div></div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 1, background: "var(--line)", border: "1px solid var(--line)" }}>
             {[[Scale, "Weigh and test", "We weigh on a certified scale and test with acid and an XRF reader, at the counter, in front of you."],
               [Banknote, "Take the cash", `Paid by bank transfer before you leave. ${Math.round(rates.buyback * 100)}% of the day's rate for worn pieces.`],
               [RefreshCcw, "Or swap it up", "Put the value towards any piece in the shop. Credit pays 5% more than cash, and the difference is all you pay."]].map(([I, t, d], i) => (
-              <Reveal key={t} delay={i * .08} style={{ background: "var(--green)", padding: 32, display: "grid", gap: 14, alignContent: "start" }}>
-                <span className="roman" style={{ color: "var(--gold-2)", fontSize: 13 }}>{["I", "II", "III"][i]}</span>
-                <I size={24} strokeWidth={1.4} color="#D6B46E" />
+              <Reveal key={t} delay={i * .08} style={{ background: "#fff", padding: 32, display: "grid", gap: 14, alignContent: "start" }}>
+                <span className="roman muted" style={{ fontSize: 13 }}>{["I", "II", "III"][i]}</span>
+                <I size={22} strokeWidth={1.25} />
                 <b style={{ font: "500 26px/1.1 var(--serif)" }}>{t}</b>
                 <p className="muted">{d}</p>
               </Reveal>
@@ -94,7 +94,7 @@ export default function Sell() {
 
       <Modal open={book} onClose={() => setBook(false)} width={500}>
         <form onSubmit={submit} style={{ display: "grid", gap: 18 }}>
-          <div><span className="eyebrow">Book an appraisal</span><h3 className="h3" style={{ marginTop: 8 }}>{grams}g of {karat}k · about {naira(form.mode === "Cash" ? q.cash : q.swap)}</h3></div>
+          <div><span className="eyebrow">Book an appraisal</span><h3 className="h3" style={{ marginTop: 8 }}>{grams}g of {karat}k, about {naira(form.mode === "Cash" ? q.cash : q.swap)}</h3></div>
           <div className="row2">
             <div className="field"><label>Name</label><input className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
             <div className="field"><label>Phone</label><input className="input" inputMode="tel" placeholder="0803 000 0000" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
@@ -109,7 +109,7 @@ export default function Sell() {
 
       <Modal open={!!done} onClose={() => setDone(null)}>
         {done && <div style={{ display: "grid", gap: 16, justifyItems: "start" }}>
-          <span style={{ width: 48, height: 48, borderRadius: "50%", background: "var(--green)", color: "#fff", display: "grid", placeItems: "center" }}><Check size={22} /></span>
+          <span style={{ width: 48, height: 48, border: "1px solid var(--ink)", color: "var(--ink)", display: "grid", placeItems: "center" }}><Check size={22} /></span>
           <h3 className="h3">You're booked, {done.name.split(" ")[0]}</h3>
           <p className="muted">{done.date} at {done.slot}. Reference <b style={{ color: "var(--ink)" }}>{done.ref}</b>. We will send a WhatsApp reminder the morning before.</p>
           <p style={{ fontSize: 13 }}>{STORE.address}</p>

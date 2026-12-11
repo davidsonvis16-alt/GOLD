@@ -14,8 +14,8 @@ export function priceOf(p, rates, optIndex = 0) {
   const work = p.bullion ? Math.round(gold * 0.035) : o.weight * WORK[p.cat];
   const stones = (o.stonesUsd || 0) * rates.fx;
   const total = round(gold + work + stones);
-  const lines = [[`Gold · ${o.weight}g × ₦${perGram(rates, p.karat).toLocaleString()}`, naira(gold)],
-    [p.bullion ? "Minting & assay (3.5%)" : `Workmanship · ₦${WORK[p.cat].toLocaleString()}/g`, naira(work)]];
+  const lines = [[`Gold, ${o.weight}g × ₦${perGram(rates, p.karat).toLocaleString()}`, naira(gold)],
+    [p.bullion ? "Minting & assay (3.5%)" : `Workmanship at ₦${WORK[p.cat].toLocaleString()}/g`, naira(work)]];
   if (stones) lines.push([`Diamonds / stones`, naira(stones)]);
   return { total, lines, weight: o.weight };
 }

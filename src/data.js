@@ -6,23 +6,23 @@ export const CATEGORIES = [
   { key: "bracelets", name: "Bracelets & Bangles", blurb: "Everyday weight, occasion weight.", img: "heritage-bangles" },
   { key: "rings", name: "Rings", blurb: "Bands, signets and bridal sets.", img: "lattice-ring" },
   { key: "earrings", name: "Earrings", blurb: "Hoops and huggies in solid gold.", img: "tube-hoops" },
-  { key: "watches", name: "Watches", blurb: "Swiss, boxed, papers checked.", img: "moonphase" },
+  { key: "watches", name: "Watches", blurb: "Swiss, boxed, papers checked.", img: "constellation" },
   { key: "bullion", name: "Gold Bars", blurb: "999.9 fine. Store value, not fashion.", img: "bar-25" },
 ];
 
 export const products = [
   // ── Chains ──
   { id: "c1", name: "Miami Cuban Link", cat: "chains", karat: 18, img: ["cuban-6", "cuban-8"], badge: "Best seller",
-    options: [{ label: '6mm · 20"', weight: 38 }, { label: '8mm · 22"', weight: 64 }, { label: '10mm · 24"', weight: 112 }, { label: '12mm · 26"', weight: 168 }],
+    options: [{ label: '6mm, 20"', weight: 38 }, { label: '8mm, 22"', weight: 64 }, { label: '10mm, 24"', weight: 112 }, { label: '12mm, 26"', weight: 168 }],
     desc: "Hand-linked Italian Cuban with a box clasp and double safety. Solid, not hollow. Every link is filed flat so it lies on the chest.", lengthable: true },
   { id: "c2", name: "Rope Chain", cat: "chains", karat: 18, img: ["rope-5"],
-    options: [{ label: '3mm · 20"', weight: 14 }, { label: '5mm · 24"', weight: 32 }, { label: '8mm · 26"', weight: 78 }],
+    options: [{ label: '3mm, 20"', weight: 14 }, { label: '5mm, 24"', weight: 32 }, { label: '8mm, 26"', weight: 78 }],
     desc: "Tight diamond-cut rope that throws light from every turn. Wears well alone or under a pendant.", lengthable: true },
   { id: "c3", name: "Rose Gold Rope", cat: "chains", karat: 18, img: ["rope-rose"], tone: "Rose",
-    options: [{ label: '2.5mm · 18"', weight: 9 }, { label: '3mm · 20"', weight: 12 }],
+    options: [{ label: '2.5mm, 18"', weight: 9 }, { label: '3mm, 20"', weight: 12 }],
     desc: "A finer rope in 18k rose gold. Light enough for every day.", lengthable: true },
   { id: "c4", name: "Diamond Tennis Necklace", cat: "chains", karat: 18, img: ["tennis-neck"], badge: "New",
-    options: [{ label: '16" · 3.2ct', weight: 21, stonesUsd: 2900 }, { label: '18" · 4.0ct', weight: 24, stonesUsd: 3600 }],
+    options: [{ label: '16", 3.2ct', weight: 21, stonesUsd: 2900 }, { label: '18", 4.0ct', weight: 24, stonesUsd: 3600 }],
     desc: "Four-claw set lab-grown diamonds, VS clarity, on a hinged 18k line. Stones certified separately.", lengthable: true },
   { id: "c5", name: "Lattice Drop Pendant", cat: "chains", karat: 21, img: ["lattice-pendant"],
     options: [{ label: 'Pendant + 18" chain', weight: 11 }],
@@ -39,10 +39,10 @@ export const products = [
 
   // ── Bracelets & bangles ──
   { id: "b1", name: "Pavé Line Bangle", cat: "bracelets", karat: 18, img: ["pave-bangle"], badge: "New",
-    options: [{ label: "Medium · 16cm", weight: 14, stonesUsd: 650 }, { label: "Large · 18cm", weight: 16, stonesUsd: 720 }],
+    options: [{ label: "Medium, 16cm", weight: 14, stonesUsd: 650 }, { label: "Large, 18cm", weight: 16, stonesUsd: 720 }],
     desc: "Slim hinged bangle with a single row of pavé diamonds." },
   { id: "b2", name: "Filigree Bangle Pair", cat: "bracelets", karat: 22, img: ["filigree-pair"],
-    options: [{ label: "Pair · 2.4 size", weight: 42 }, { label: "Pair · 2.6 size", weight: 46 }],
+    options: [{ label: "Pair, 2.4 size", weight: 42 }, { label: "Pair, 2.6 size", weight: 46 }],
     desc: "Hand-chased filigree in 22k. The traditional pair for weddings and naming ceremonies." },
   { id: "b3", name: "Heritage Bangle Set", cat: "bracelets", karat: 22, img: ["heritage-bangles"], badge: "Occasion",
     options: [{ label: "Set of 4", weight: 68 }, { label: "Set of 6", weight: 101 }],
@@ -68,10 +68,10 @@ export const products = [
     options: [{ label: "3mm", weight: 4 }, { label: "4mm", weight: 5.5 }, { label: "6mm", weight: 8 }],
     desc: "Comfort-fit court band, polished inside and out. Free engraving." },
   { id: "r3", name: "Bridal Trio Set", cat: "rings", karat: 18, img: ["bridal-trio"], sized: true, badge: "Bridal",
-    options: [{ label: "Set · 0.7ct centre", weight: 9, stonesUsd: 1600 }, { label: "Set · 1.0ct centre", weight: 9.5, stonesUsd: 2600 }],
+    options: [{ label: "Set, 0.7ct centre", weight: 9, stonesUsd: 1600 }, { label: "Set, 1.0ct centre", weight: 9.5, stonesUsd: 2600 }],
     desc: "Engagement ring with two matching bands. Sized together so they sit flush." },
   { id: "r4", name: "His & Hers Wedding Bands", cat: "rings", karat: 18, img: ["bands-red", "wedding-set"], sized: true,
-    options: [{ label: "Pair · 4mm + 3mm", weight: 10 }, { label: "Pair · 6mm + 3mm", weight: 12.5 }],
+    options: [{ label: "Pair, 4mm + 3mm", weight: 10 }, { label: "Pair, 6mm + 3mm", weight: 12.5 }],
     desc: "A matched pair in one box. Book a fitting and we size both on the day." },
   { id: "r5", name: "Twisted Rose Rings", cat: "rings", karat: 18, img: ["rose-rings"], tone: "Rose", sized: true,
     options: [{ label: "Pair", weight: 6 }],
@@ -85,16 +85,16 @@ export const products = [
     options: [{ label: "Pair", weight: 5 }],
     desc: "Close-fitting huggies with a crossed front. Hinged snap closure." },
   { id: "e2", name: "Twist Hoops", cat: "earrings", karat: 18, img: ["twist-hoops"],
-    options: [{ label: "Pair · 20mm", weight: 4.5 }],
+    options: [{ label: "Pair, 20mm", weight: 4.5 }],
     desc: "Open twisted hoops, light enough to sleep in." },
   { id: "e3", name: "Bold Tube Hoops", cat: "earrings", karat: 18, img: ["tube-hoops"], badge: "Best seller",
-    options: [{ label: "Pair · 30mm", weight: 6 }, { label: "Pair · 45mm", weight: 9 }],
+    options: [{ label: "Pair, 30mm", weight: 6 }, { label: "Pair, 45mm", weight: 9 }],
     desc: "Thick polished tube hoops. Hollow inside to keep them comfortable." },
   { id: "e4", name: "Ribbed Shell Drops", cat: "earrings", karat: 21, img: ["shell-drops"],
     options: [{ label: "Pair", weight: 7 }],
     desc: "Fluted shell drops on a hoop wire." },
   { id: "e5", name: "Two-Tone Hoops", cat: "earrings", karat: 18, img: ["twotone-hoops"], tone: "Two-tone",
-    options: [{ label: "Pair · 22mm", weight: 5.5 }],
+    options: [{ label: "Pair, 22mm", weight: 5.5 }],
     desc: "Yellow and white gold hoops worn as a mismatched pair." },
 
   // ── Watches (USD street price, converted daily) ──
@@ -134,10 +134,10 @@ export const IMG = (k, small) => `/img/${k}${small ? "-s" : ""}.webp`;
 
 /* Sample certificates for the verify page */
 export const CERTS = {
-  "ABG-26-01482": { piece: "Miami Cuban Link, 8mm · 22\"", karat: 18, weight: 64.2, issued: "14 Nov 2026", owner: "T. A.", status: "Valid" },
-  "ABG-26-01377": { piece: "Rope Chain, 8mm · 26\"", karat: 18, weight: 78.4, issued: "02 Oct 2026", owner: "K. O.", status: "Valid" },
+  "ABG-26-01482": { piece: "Miami Cuban Link, 8mm, 22\"", karat: 18, weight: 64.2, issued: "14 Nov 2026", owner: "T. A.", status: "Valid" },
+  "ABG-26-01377": { piece: "Rope Chain, 8mm, 26\"", karat: 18, weight: 78.4, issued: "02 Oct 2026", owner: "K. O.", status: "Valid" },
   "ABG-26-00911": { piece: "Heritage Bangle Set of 6", karat: 22, weight: 101.1, issued: "21 Jun 2026", owner: "F. B.", status: "Valid" },
-  "ABG-25-00204": { piece: "Fine Gold Bar 50g", karat: 24, weight: 50.0, issued: "09 Mar 2025", owner: "—", status: "Bought back · 12 Aug 2026" },
+  "ABG-25-00204": { piece: "Fine Gold Bar 50g", karat: 24, weight: 50.0, issued: "09 Mar 2025", owner: "—", status: "Bought back 12 Aug 2026" },
 };
 
 export const STORE = {
