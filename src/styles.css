@@ -6,7 +6,7 @@
   --pad: clamp(16px, 4vw, 56px); --max: 1360px; --ease: cubic-bezier(.2,.7,.2,1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; }
 body { background: var(--paper); color: var(--ink); font: 400 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -401,3 +401,15 @@ body { background: #fff; }
 .green-sec .h2 em { color: inherit; }
 .ratebar a { justify-content: safe center; }
 @media (max-width: 600px) { .ratebar a > span:first-of-type { margin-left: 0; } .ratebar a { justify-content: flex-start; } }
+
+/* Sideways rows */
+.rail { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  padding: 0 max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); scroll-padding: 0 max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); }
+.rail::-webkit-scrollbar { display: none; }
+.rail-item { flex: 0 0 clamp(240px, 23vw, 320px); scroll-snap-align: start; }
+.rail-arrows { display: flex; gap: 2px; }
+.rail-arrows button:disabled { opacity: .25; cursor: default; }
+.rail-wrap .sec-head { padding-top: 0; }
+@media (max-width: 760px) { .rail { gap: 12px; } .rail-item { flex-basis: 68vw; } .rail-arrows { display: none; } }
+.card .tag { font: 600 10.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.card .heart { width: 34px; height: 34px; top: 10px; right: 10px; background: rgba(255,255,255,.88); }

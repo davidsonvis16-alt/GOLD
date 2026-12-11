@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { Header, Footer, CartDrawer, Toast, WaFloat } from "./components/Chrome";
 import Home from "./pages/Home";
@@ -11,7 +11,8 @@ import Account from "./pages/Account";
 
 export default function App() {
   const loc = useLocation();
-  useEffect(() => { if (!loc.hash) window.scrollTo(0, 0); else setTimeout(() => document.querySelector(loc.hash)?.scrollIntoView(), 300); }, [loc.pathname, loc.hash]);
+  // Each tap opens a fresh page at the top, no visible scrolling
+  useLayoutEffect(() => { if (!loc.hash) window.scrollTo({ top: 0, behavior: "instant" }); else document.querySelector(loc.hash)?.scrollIntoView({ behavior: "instant" }); }, [loc.pathname, loc.hash]);
   return (
     <>
       <Header />

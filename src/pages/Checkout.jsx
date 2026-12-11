@@ -48,7 +48,7 @@ export default function Checkout() {
   };
 
   const place = async () => {
-    if (!validate()) { window.scrollTo({ top: 200, behavior: "smooth" }); return; }
+    if (!validate()) { window.scrollTo({ top: 200, behavior: "instant" }); return; }
     if (pay === "store") return finish("Pay at showroom");
     if (livePayments) {
       try { await payWithPaystack({ email: f.email, amount: dueNow, phone: f.phone, reference: "ABG" + Date.now(), channels: pay === "transfer" ? ["bank_transfer"] : ["card", "bank", "ussd", "bank_transfer"] }); finish(pay === "layaway" ? "Pay small small" : pay === "card" ? "Card" : "Transfer"); }

@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { useStore } from "../store";
 import { CATEGORIES, products, IMG, STORE } from "../data";
 import { perGram, naira, PURITY, WORK } from "../pricing";
-import { ProductCard, waLink } from "../components/Chrome";
+import { Rail, waLink } from "../components/Chrome";
 
 const pick = (ids) => ids.map((id) => products.find((p) => p.id === id));
 
@@ -36,10 +36,7 @@ export default function Home() {
       </section>
 
       <section className="section" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <div className="sec-head"><h2 className="h2">The heavy ones</h2><Link to="/shop/chains" className="link">All chains</Link></div>
-          <div className="grid">{pick(["c1", "c2", "b3", "c4"]).map((p) => <ProductCard key={p.id} p={p} />)}</div>
-        </div>
+        <Rail title="The heavy ones" link={<Link to="/shop/chains" className="link">All chains</Link>} items={pick(["c1", "c2", "b3", "c4", "b6", "c7", "b2", "c5"])} />
       </section>
 
       <section className="split" style={{ borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
@@ -52,7 +49,7 @@ export default function Home() {
       </section>
 
       <section className="section">
-        <div className="wrap"><div className="grid">{pick(["w1", "w2", "w3", "w4"]).map((p) => <ProductCard key={p.id} p={p} />)}</div></div>
+        <Rail title="Watches in stock" link={<Link to="/shop/watches" className="link">All watches</Link>} items={products.filter((p) => p.cat === "watches")} />
       </section>
 
       <RateBoard />

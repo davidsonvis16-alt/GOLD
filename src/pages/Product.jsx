@@ -5,7 +5,7 @@ import { Heart, MessageCircle, Scale, ShieldCheck, Truck, RefreshCcw, ChevronDow
 import { useStore } from "../store";
 import { products, IMG, CATEGORIES } from "../data";
 import { priceOf, naira, perGram } from "../pricing";
-import { ProductCard, waLink, fmtDate, Modal } from "../components/Chrome";
+import { Rail, waLink, fmtDate, Modal } from "../components/Chrome";
 
 const SIZES = ["J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"];
 const MM = { J: 15.3, K: 15.7, L: 16.1, M: 16.5, N: 16.9, O: 17.3, P: 17.7, Q: 18.1, R: 18.5, S: 18.9, T: 19.4, U: 19.8, V: 20.2, W: 20.6, X: 21.0, Y: 21.4, Z: 21.8 };
@@ -25,7 +25,7 @@ export default function Product() {
 
   const pr = priceOf(p, rates, opt);
   const cat = CATEGORIES.find((c) => c.key === p.cat);
-  const related = products.filter((x) => x.cat === p.cat && x.id !== p.id).slice(0, 4);
+  const related = [...products.filter((x) => x.cat === p.cat && x.id !== p.id), ...products.filter((x) => x.cat !== p.cat && !x.usd !== !p.usd)].slice(0, 8);
   const o = p.options?.[opt];
   const inches = o && (o.label.match(/(\d+)"/) || [])[1];
   const onAdd = () => { if (p.sized && !size) { setSizeErr(true); return; } add(p.id, opt, size); };
@@ -112,13 +112,8 @@ export default function Product() {
           </div>
         </div>
 
-        {related.length > 0 && (
-          <section style={{ paddingBottom: 110 }}>
-            <div className="sec-head"><div><span className="eyebrow">Also in {cat.name}</span><h2 className="h2">Pairs well <em>with</em></h2></div></div>
-            <div className="grid">{related.map((x, i) => <ProductCard key={x.id} p={x} i={i} />)}</div>
-          </section>
-        )}
       </div>
+      {related.length > 0 && <section style={{ paddingBottom: 110 }}><Rail title="Pairs well with" items={related} /></section>}
 
       <Modal open={guide} onClose={() => setGuide(false)}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><h3 className="h3">Find your ring size</h3><button className="icon-btn" onClick={() => setGuide(false)} aria-label="Close"><X size={20} /></button></div>
