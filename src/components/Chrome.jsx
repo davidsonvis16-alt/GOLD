@@ -202,7 +202,7 @@ export function Footer() {
             <a href={`mailto:${STORE.email}`} style={{ display: "flex", gap: 8, alignItems: "center" }}><Mail size={16} />{STORE.email}</a>
           </div>
         </div>
-        <div className="base"><span>© 2026 {STORE.legal}.</span><span style={{ display: "flex", gap: 8, alignItems: "center" }}><ShieldCheck size={14} />Card, transfer and USSD payments secured by Paystack</span></div>
+        <div className="base"><span>© 2026 {STORE.legal}. · Created by <a href="https://tessy.co.ke" target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>Tessy</a></span><span style={{ display: "flex", gap: 8, alignItems: "center" }}><ShieldCheck size={14} />Card, transfer and USSD payments secured by Paystack</span></div>
       </div>
     </footer>
   );
